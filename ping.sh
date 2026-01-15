@@ -14,6 +14,7 @@ LOCAL_TARGET="${LOCAL_TARGET:-192.168.168.102}"
 WAN_TARGET="${WAN_TARGET:-1.1.1.1}"
 PING_COUNT="${PING_COUNT:-1000}"
 PING_INTERVAL="${PING_INTERVAL:-0.1}"   # seconds between pings
+PING_WAIT_TIME="${PING_WAIT_TIME:-5}"
 
 RESULT_DIR="${RESULT_DIR:-results_net_test}"
 mkdir -p "$RESULT_DIR"
@@ -35,7 +36,7 @@ echo
 # 1. Long local ping test
 ########################################
 echo "[1/4] Running long local ping test..."
-echo "      ping -i ${PING_INTERVAL} -c ${PING_COUNT} ${LOCAL_TARGET}"
+echo "      ping -i ${PING_INTERVAL} -c ${PING_COUNT} ${LOCAL_TARGET}" -w ${PING_WAIT_TIME}
 ping -i "$PING_INTERVAL" -c "$PING_COUNT" "$LOCAL_TARGET" \
     > "${PREFIX}_ping_local.log"
 echo "      Saved to ${PREFIX}_ping_local.log"
